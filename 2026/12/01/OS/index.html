@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="OS使用 os 模块之前，需要先导入它 1import os  作用：操作文件、文件夹、路径、系统命令，用来和操作系统交互（可以使用相对路径和绝对路径） os.getcwd()   获取当前工作目录 1print(os.getcwd())  os.chdir(路径)   切换工作目录 1os.chdir(&quot;D:&#x2F;test&quot;)  os.listdir(路径)   列出这个文件夹里">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OS">
+<meta property="og:url" content="https://2610-renshen.github.io/2026/12/01/OS/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="OS使用 os 模块之前，需要先导入它 1import os  作用：操作文件、文件夹、路径、系统命令，用来和操作系统交互（可以使用相对路径和绝对路径） os.getcwd()   获取当前工作目录 1print(os.getcwd())  os.chdir(路径)   切换工作目录 1os.chdir(&quot;D:&#x2F;test&quot;)  os.listdir(路径)   列出这个文件夹里">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-01T02:58:40.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:54:05.906Z">
+<meta name="twitter:card" content="summary"><title>OS - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
+<link rel="stylesheet" href="/css/style.css" id="dm-light">
+
+
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+<meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>OS</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-01</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-01</time></div>
+
+</div><div class="post-info-second-line">
+<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约1.6K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="OS"><a href="#OS" class="headerlink" title="OS"></a>OS</h1><p>使用 os 模块之前，需要先导入它</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br></pre></td></tr></table></figure>
+
+<p>作用：操作文件、文件夹、路径、系统命令，用来和操作系统交互（可以使用相对路径和绝对路径）</p>
+<p>os.getcwd()   获取当前工作目录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">print(os.getcwd())</span><br></pre></td></tr></table></figure>
+
+<p>os.chdir(路径)   切换工作目录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.chdir(&quot;D:/test&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>os.listdir(路径)   列出这个文件夹里面所有的文件、子文件夹，不传参数默认是当前目录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(os.listdir())</span><br><span class="line">print(os.listdir(&quot;./test&quot;))</span><br></pre></td></tr></table></figure>
+
+<p>os.mkdir(路径)   新建单个文件夹</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.mkdir(&quot;abc&quot;)  # 创建abc文件夹</span><br></pre></td></tr></table></figure>
+
+<p>os.makedirs(路径)   递归创建多层文件夹</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.makedirs(&quot;a/b/c&quot;) # a、b、c一起创建</span><br></pre></td></tr></table></figure>
+
+<p>os.rmdir(路径)   删除空文件夹</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.rmdir(&quot;abc&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>os.rename(旧路径, 新路径)   函数用于重命名文件或目录，目标路径和原来不在同一个文件夹，就变成移动</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.rename(&quot;old.txt&quot;,&quot;new.txt&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>os.getenv(环境变量名)   获取环境变量</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">os.getenv(变量名, 默认值=<span class="literal">None</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line">home = os.getenv(<span class="string">&quot;HOME&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;用户家目录：&quot;</span>, home)</span><br></pre></td></tr></table></figure>
+
+<p>os.system (命令) 执行系统命令</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line"></span><br><span class="line"># windows 查看目录（dir）</span><br><span class="line">ret = os.system(&quot;dir&quot;)</span><br><span class="line">print(&quot;返回状态码：&quot;, ret)</span><br><span class="line"></span><br><span class="line"># linux/mac 列出文件（ls）</span><br><span class="line"># ret = os.system(&quot;ls&quot;)</span><br></pre></td></tr></table></figure>
+
+<h2 id="os-常用方法"><a href="#os-常用方法" class="headerlink" title="os 常用方法"></a>os 常用方法</h2><p>🟢 常用跨平台　🟡 了解即可　🔴 Unix&#x2F;Linux 专属（Windows 不可用）　🗑️ Python3 已删除</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>函数 &#x2F; 方法</th>
+<th>作用说明</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>os.access(path, mode)</code></td>
+<td>检验文件是否有指定权限模式</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>os.chdir(path)</code></td>
+<td>改变当前工作目录</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>os.chflags(path, flags)</code></td>
+<td>设置路径的数字标记</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>os.chmod(path, mode)</code></td>
+<td>更改文件访问权限</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>os.chown(path, uid, gid)</code></td>
+<td>更改文件所有者</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>os.chroot(path)</code></td>
+<td>改变当前进程的根目录</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>os.close(fd)</code></td>
+<td>关闭文件描述符 fd</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>os.closerange(fd_low, fd_high)</code></td>
+<td>关闭区间内所有文件描述符（错误忽略）</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>os.dup(fd)</code></td>
+<td>复制文件描述符 fd</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>os.dup2(fd, fd2)</code></td>
+<td>将 fd 复制到另一个 fd2</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>os.fchdir(fd)</code></td>
+<td>通过文件描述符改变当前工作目录</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>os.fchmod(fd, mode)</code></td>
+<td>改变 fd 指定文件的访问权限</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>os.fchown(fd, uid, gid)</code></td>
+<td>修改 fd 指定文件的用户 ID 和用户组 ID</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>os.fdatasync(fd)</code></td>
+<td>强制将文件写入磁盘（不更新状态信息）</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>os.fdopen(fd[, mode[, bufsize]])</code></td>
+<td>通过文件描述符 fd 创建并返回文件对象</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>os.fpathconf(fd, name)</code></td>
+<td>返回打开文件的系统配置信息</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>os.fstat(fd)</code></td>
+<td>返回文件描述符 fd 的状态（同 stat）</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>os.fstatvfs(fd)</code></td>
+<td>返回 fd 所在文件系统的信息</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>os.fsync(fd)</code></td>
+<td>强制将 fd 对应的文件写入硬盘</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>os.ftruncate(fd, length)</code></td>
+<td>裁剪 fd 对应文件，最大不超过指定长度</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>os.getcwd()</code></td>
+<td>返回当前工作目录</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>os.getcwdb()</code></td>
+<td>返回当前工作目录的 bytes（Unicode）对象</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>os.isatty(fd)</code></td>
+<td>fd 是否打开并连接 tty 类设备，返回 True&#x2F;False</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>os.lchflags(path, flags)</code></td>
+<td>类似 chflags，但不跟随软链接</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>os.lchmod(path, mode)</code></td>
+<td>修改连接文件本身的权限</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>os.lchown(path, uid, gid)</code></td>
+<td>更改文件所有者，不追踪软链接</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>os.link(src, dst)</code></td>
+<td>创建硬链接，dst 指向 src</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>os.listdir(path)</code></td>
+<td>返回文件夹内所有文件 &#x2F; 子文件夹名的列表</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>os.lseek(fd, pos, how)</code></td>
+<td>设置 fd 当前读写位置（SEEK_SET&#x2F;CUR&#x2F;END）</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>os.lstat(path)</code></td>
+<td>同 stat ()，但不跟随软链接</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>os.major(device)</code></td>
+<td>从设备号提取 major 号码</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>os.makedev(major, minor)</code></td>
+<td>用 major、minor 组成原始设备号</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>os.makedirs(path[, mode])</code></td>
+<td>递归创建多层文件夹（含中间目录）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>os.minor(device)</code></td>
+<td>从设备号提取 minor 号码</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>os.mkdir(path[, mode])</code></td>
+<td>创建单个文件夹，默认 mode 0777</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>os.mkfifo(path[, mode])</code></td>
+<td>创建命名管道（FIFO），默认 0666</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>os.mknod(filename[, mode=0600, device])</code></td>
+<td>创建文件 &#x2F; 设备文件 &#x2F; 管道节点</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>os.open(file, flags[, mode])</code></td>
+<td>打开文件并设置选项，返回文件描述符 fd</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>os.openpty()</code></td>
+<td>打开新的伪终端对，返回 pty 和 tty 的 fd</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>os.pathconf(path, name)</code></td>
+<td>返回相关文件的系统配置信息</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>os.pipe()</code></td>
+<td>创建管道，返回一对读 &#x2F; 写文件描述符 (r, w)</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>os.popen(command[, mode[, bufsize]])</code></td>
+<td>从系统命令打开一个管道（可读取输出）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>os.read(fd, n)</code></td>
+<td>从 fd 读取最多 n 个字节，结尾返回空字符串</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>os.readlink(path)</code></td>
+<td>返回软链接所指向的文件路径</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>os.remove(path)</code></td>
+<td>删除路径为 path 的文件（文件夹会报错）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>os.removedirs(path)</code></td>
+<td>递归删除多级空目录</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>os.rename(src, dst)</code></td>
+<td>重命名文件 &#x2F; 目录，从 src 到 dst</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>os.renames(old, new)</code></td>
+<td>递归地对目录或文件进行更名</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>os.rmdir(path)</code></td>
+<td>删除空目录（非空会抛 OSError）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>os.stat(path)</code></td>
+<td>获取路径的详细信息（大小、时间、权限等）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>os.stat_float_times([newvalue])</code></td>
+<td>决定 stat_result 是否以 float 显示时间戳</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>os.statvfs(path)</code></td>
+<td>获取指定路径的文件系统统计信息</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>os.symlink(src, dst)</code></td>
+<td>创建软链接</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>os.tcgetpgrp(fd)</code></td>
+<td>返回终端 fd 关联的进程组</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>os.tcsetpgrp(fd, pg)</code></td>
+<td>设置终端 fd 关联的进程组为 pg</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>os.tempnam([dir[, prefix]])</code></td>
+<td>返回唯一临时文件路径名</td>
+<td>🗑️ Python3 已删除</td>
+</tr>
+<tr>
+<td>57</td>
+<td><code>os.tmpfile()</code></td>
+<td>返回 w+b 模式、自动删除的临时文件对象</td>
+<td>🗑️ Python3 已删除</td>
+</tr>
+<tr>
+<td>58</td>
+<td><code>os.tmpnam()</code></td>
+<td>为临时文件返回唯一路径名</td>
+<td>🗑️ Python3 已删除</td>
+</tr>
+<tr>
+<td>59</td>
+<td><code>os.ttyname(fd)</code></td>
+<td>返回 fd 关联的终端设备字符串，无关联则抛异常</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>os.unlink(path)</code></td>
+<td>删除文件路径（等价于 remove）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>os.utime(path, times)</code></td>
+<td>设置文件的访问和修改时间</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>os.walk(top[, topdown[, onerror[, followlinks]]])</code></td>
+<td>遍历目录树，逐层输出子目录与文件</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>os.write(fd, str)</code></td>
+<td>写入字符串到 fd，返回实际写入长度</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>os.path</code> 子模块</td>
+<td>获取文件 &#x2F; 路径的属性信息（exists、join、isfile 等）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>65</td>
+<td><code>os.pardir</code></td>
+<td>获取当前目录的父目录（值为 <code>..</code>，是属性非方法）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>66</td>
+<td><code>os.replace(src, dst)</code></td>
+<td>重命名文件或目录（覆盖目标更安全）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td>67</td>
+<td><code>os.startfile(path)</code></td>
+<td>在 Windows 上打开文件或文件夹</td>
+<td>🟡 仅 Windows</td>
+</tr>
+</tbody></table>
+</div><div class="post-end"><div class="post-prev"></div><div class="post-next"><a href="/2026/11/30/python3-input-output/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-1"><a class="toc-content-link" href="#OS"><span class="toc-content-number">1.</span> <span class="toc-content-text">OS</span></a><ol class="toc-content-child"><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#os-%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95"><span class="toc-content-number">1.1.</span> <span class="toc-content-text">os 常用方法</span></a></li></ol></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
+<script>const GLOBAL_CONFIG = {
+  comment: { theme: ''}
+}
+</script>
+<script src="/js/third-party/darkmode.js"></script>
+<script>var options = {
+  dark: '/css/darkmode.css',
+  startAt: '24:00',
+  endAt: '06:00',
+  checkSystemScheme: 'false',
+  saveOnToggle: 'true'
+};
+var darkMode = new DarkMode(options);
+// change comment theme synchronously 同步修改评论区主题
+if (darkMode.getMode() == "dark" && (false || false)) {
+  if (document.getElementById('comment')) {
+    document.getElementById('comment').getElementsByTagName('script')[0].setAttribute('data-theme', 'noborder_dark');
+  }
+}
+</script><script>if (localStorage.getItem('font-size')) {
+  document.querySelector('.post-content').style.fontSize = localStorage.getItem('font-size') + 'px';
+}
+</script>
+<script src="/js/theme/tool-bar.js"></script>
+
+
+<script src="/js/theme/menu.js"></script>
+
+
+<script src="/js/third-party/clipboard.min.js"></script>
+
+
+<script src="/js/theme/copy.js"></script>
+<script>copyCode();
+</script></body></html>

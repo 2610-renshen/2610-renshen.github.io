@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="Python3 错误和异常Python 有两种错误：语法错误和异常 语法错误：代码写错格式 12if True  # 少冒号，语法错误    print(&quot;hi&quot;)  异常：语法没问题，代码运行时异常 1print(10 &#x2F; 0)  # ZeroDivisionError。语法没问题，0不能作为除数，触发异常  异常以不同的类型出现，如：ZeroDivisionError，Na">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python3 错误和异常">
+<meta property="og:url" content="https://2610-renshen.github.io/2026/12/01/Python3-%E9%94%99%E8%AF%AF%E5%92%8C%E5%BC%82%E5%B8%B8/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="Python3 错误和异常Python 有两种错误：语法错误和异常 语法错误：代码写错格式 12if True  # 少冒号，语法错误    print(&quot;hi&quot;)  异常：语法没问题，代码运行时异常 1print(10 &#x2F; 0)  # ZeroDivisionError。语法没问题，0不能作为除数，触发异常  异常以不同的类型出现，如：ZeroDivisionError，Na">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-01T14:04:02.000Z">
+<meta property="article:modified_time" content="2026-12-02T09:38:01.851Z">
+<meta name="twitter:card" content="summary"><title>Python3 错误和异常 - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
+<link rel="stylesheet" href="/css/style.css" id="dm-light">
+
+
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+<meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>Python3 错误和异常</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-01</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-02</time></div>
+
+</div><div class="post-info-second-line">
+<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约0.9K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="Python3-错误和异常"><a href="#Python3-错误和异常" class="headerlink" title="Python3 错误和异常"></a>Python3 错误和异常</h1><p>Python 有两种错误：语法错误和异常</p>
+<p>语法错误：代码写错格式</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> <span class="literal">True</span>  <span class="comment"># 少冒号，语法错误</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;hi&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>异常：语法没问题，代码运行时异常</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="number">10</span> / <span class="number">0</span>)  <span class="comment"># ZeroDivisionError。语法没问题，0不能作为除数，触发异常</span></span><br></pre></td></tr></table></figure>
+
+<p>异常以不同的类型出现，如：ZeroDivisionError，NameError 和 TypeError</p>
+<table>
+<thead>
+<tr>
+<th align="left">异常名</th>
+<th align="left">含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>ValueError</code></td>
+<td align="left">值错误：类型转换失败，比如 int (“abc”)</td>
+</tr>
+<tr>
+<td align="left"><code>ZeroDivisionError</code></td>
+<td align="left">除零错误，除数为 0</td>
+</tr>
+<tr>
+<td align="left"><code>IndexError</code></td>
+<td align="left">索引越界：列表下标超出范围</td>
+</tr>
+<tr>
+<td align="left"><code>KeyError</code></td>
+<td align="left">字典找不到 key</td>
+</tr>
+<tr>
+<td align="left"><code>TypeError</code></td>
+<td align="left">类型错误：比如数字 + 字符串</td>
+</tr>
+<tr>
+<td align="left"><code>FileNotFoundError</code></td>
+<td align="left">文件找不到（打开文件）</td>
+</tr>
+<tr>
+<td align="left"><code>NameError</code></td>
+<td align="left">使用了没定义的变量名</td>
+</tr>
+<tr>
+<td align="left"><code>AttributeError</code></td>
+<td align="left">对象没有这个属性 &#x2F; 方法</td>
+</tr>
+</tbody></table>
+<h2 id="异常处理"><a href="#异常处理" class="headerlink" title="异常处理"></a>异常处理</h2><h3 id="try-except"><a href="#try-except" class="headerlink" title="try&#x2F;except"></a>try&#x2F;except</h3><p>可以使用 try&#x2F;except 语句来捕捉异常</p>
+<p>先执行 try里面的代码</p>
+<p>如果没报错：except全部跳过</p>
+<p>如果报错：停下try内剩下代码，去匹配except，执行 except 里面的内容</p>
+<p>语法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">try:</span><br><span class="line">    # 放有可能报错的代码</span><br><span class="line">    可能出错的代码</span><br><span class="line">except 异常类型:</span><br><span class="line">    # 发生这个异常时，执行这里</span><br><span class="line">    处理错误的代码</span><br></pre></td></tr></table></figure>
+
+
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    a = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;请输入数字：&quot;</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="number">10</span> / a)</span><br><span class="line"><span class="keyword">except</span> ValueError:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;❌ 错误：你输入的不是数字！&quot;</span>)</span><br><span class="line"><span class="keyword">except</span> ZeroDivisionError:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;❌ 错误：不能除以0！&quot;</span>)</span><br><span class="line">    </span><br><span class="line">    </span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    lst = [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>]</span><br><span class="line">    <span class="built_in">print</span>(lst[<span class="number">10</span>])</span><br><span class="line"><span class="keyword">except</span> (IndexError, KeyError):</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;下标错 或者 key不存在&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>最后一个except可以不写异常类型，这样可以捕捉剩下所有没匹配到的异常</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="number">1</span> / <span class="number">0</span></span><br><span class="line"><span class="keyword">except</span> ValueError:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;值错误&quot;</span>)</span><br><span class="line"><span class="keyword">except</span>:  <span class="comment"># 没有写异常名，通配，捕获其余所有异常</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;捕获到未知错误！&quot;</span>)</span><br><span class="line">    <span class="keyword">raise</span>   <span class="comment"># 再次抛出当前这个异常，交给上层处理</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="try-except…else"><a href="#try-except…else" class="headerlink" title="try&#x2F;except…else"></a>try&#x2F;except…else</h3><p>else必须放在所有的 except 子句之后</p>
+<p>try 块里面没有发生异常的时候，才会执行</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="comment"># 可能出错的代码</span></span><br><span class="line">    num = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;请输入数字：&quot;</span>))</span><br><span class="line">    result = <span class="number">10</span> / num</span><br><span class="line"><span class="keyword">except</span> ValueError:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;输入不是整数&quot;</span>)</span><br><span class="line"><span class="keyword">except</span> ZeroDivisionError:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;不能除以0&quot;</span>)</span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    <span class="comment"># 没有异常才走到这里！</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;计算成功，结果 =&quot;</span>, result)</span><br></pre></td></tr></table></figure>
+
+<h3 id="try-finally"><a href="#try-finally" class="headerlink" title="try-finally"></a>try-finally</h3><p>不管 try 里面有没有异常，finally 里的代码一定会执行，只要离开try块，finally 里的代码一定会执行</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="comment"># 可能出错的代码</span></span><br><span class="line">    f = <span class="built_in">open</span>(<span class="string">&quot;test.txt&quot;</span>, <span class="string">&quot;r&quot;</span>)</span><br><span class="line">    content = f.read()</span><br><span class="line"><span class="keyword">finally</span>:</span><br><span class="line">    <span class="comment"># 无论如何都要执行，一般用来释放资源</span></span><br><span class="line">    f.close()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;文件已经关闭&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h2 id="抛出异常raise"><a href="#抛出异常raise" class="headerlink" title="抛出异常raise"></a>抛出异常raise</h2><p>主动手动生成、抛出异常</p>
+<p>python只会检测代码语法、运算的异常，raise可以帮助我们检测一些数据</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise 异常类型</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">age = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;输入年龄：&quot;</span>))</span><br><span class="line"><span class="keyword">if</span> age &lt; <span class="number">0</span>:</span><br><span class="line">    <span class="keyword">raise</span> ValueError(<span class="string">&quot;年龄不能小于0！&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;年龄：&quot;</span>, age)</span><br><span class="line"><span class="comment">#-1是合法整数，`int()` 不会报错，需要我们用raise主动抛出异常</span></span><br></pre></td></tr></table></figure>
+
+<p>单独写 raise，不带任何参数，可以用来记录异常，并不解决</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 主动抛出新异常（带参数）</span></span><br><span class="line"><span class="keyword">raise</span> ValueError(<span class="string">&quot;负数不行&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 捕获之后，原样重新抛出旧异常（无参数raise）</span></span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="number">1</span>/<span class="number">0</span></span><br><span class="line"><span class="keyword">except</span> ZeroDivisionError:</span><br><span class="line">    <span class="keyword">raise</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="用户自定义异常"><a href="#用户自定义异常" class="headerlink" title="用户自定义异常"></a>用户自定义异常</h2><p>创造一个自己的异常，异常类继承自 Exception 类，可以直接继承，也可以间接继承</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 直接继承 Exception</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MyError</span>(<span class="title class_ inherited__">Exception</span>):</span><br><span class="line">    <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 第一步：A直接继承Exception</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">AError</span>(<span class="title class_ inherited__">Exception</span>):</span><br><span class="line">    <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 第二步：B继承AError，B就是间接继承Exception</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">BError</span>(<span class="title class_ inherited__">AError</span>):</span><br><span class="line">    <span class="keyword">pass</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="定义清理行为（finally-子句）"><a href="#定义清理行为（finally-子句）" class="headerlink" title="定义清理行为（finally 子句）"></a>定义清理行为（finally 子句）</h2><p>finally里面的代码，无论 try 里面有没有异常、有没有 return、有没有 break，最后一定会执行</p>
+<h2 id="预定义的清理行为（with-语句）"><a href="#预定义的清理行为（with-语句）" class="headerlink" title="预定义的清理行为（with 语句）"></a>预定义的清理行为（with 语句）</h2><p>with会自动关闭，无论有没有异常都会关闭</p>
+</div><div class="post-end"><div class="post-prev"><a href="/2026/12/02/%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/" title="上一篇文章"><i class="fa-solid fa-chevron-left fa-lg"></i></a></div><div class="post-next"><a href="/2026/12/01/OS/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-1"><a class="toc-content-link" href="#Python3-%E9%94%99%E8%AF%AF%E5%92%8C%E5%BC%82%E5%B8%B8"><span class="toc-content-number">1.</span> <span class="toc-content-text">Python3 错误和异常</span></a><ol class="toc-content-child"><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="toc-content-number">1.1.</span> <span class="toc-content-text">异常处理</span></a><ol class="toc-content-child"><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#try-except"><span class="toc-content-number">1.1.1.</span> <span class="toc-content-text">try&#x2F;except</span></a></li><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#try-except%E2%80%A6else"><span class="toc-content-number">1.1.2.</span> <span class="toc-content-text">try&#x2F;except…else</span></a></li><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#try-finally"><span class="toc-content-number">1.1.3.</span> <span class="toc-content-text">try-finally</span></a></li></ol></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#%E6%8A%9B%E5%87%BA%E5%BC%82%E5%B8%B8raise"><span class="toc-content-number">1.2.</span> <span class="toc-content-text">抛出异常raise</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E5%BC%82%E5%B8%B8"><span class="toc-content-number">1.3.</span> <span class="toc-content-text">用户自定义异常</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#%E5%AE%9A%E4%B9%89%E6%B8%85%E7%90%86%E8%A1%8C%E4%B8%BA%EF%BC%88finally-%E5%AD%90%E5%8F%A5%EF%BC%89"><span class="toc-content-number">1.4.</span> <span class="toc-content-text">定义清理行为（finally 子句）</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#%E9%A2%84%E5%AE%9A%E4%B9%89%E7%9A%84%E6%B8%85%E7%90%86%E8%A1%8C%E4%B8%BA%EF%BC%88with-%E8%AF%AD%E5%8F%A5%EF%BC%89"><span class="toc-content-number">1.5.</span> <span class="toc-content-text">预定义的清理行为（with 语句）</span></a></li></ol></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
+<script>const GLOBAL_CONFIG = {
+  comment: { theme: ''}
+}
+</script>
+<script src="/js/third-party/darkmode.js"></script>
+<script>var options = {
+  dark: '/css/darkmode.css',
+  startAt: '24:00',
+  endAt: '06:00',
+  checkSystemScheme: 'false',
+  saveOnToggle: 'true'
+};
+var darkMode = new DarkMode(options);
+// change comment theme synchronously 同步修改评论区主题
+if (darkMode.getMode() == "dark" && (false || false)) {
+  if (document.getElementById('comment')) {
+    document.getElementById('comment').getElementsByTagName('script')[0].setAttribute('data-theme', 'noborder_dark');
+  }
+}
+</script><script>if (localStorage.getItem('font-size')) {
+  document.querySelector('.post-content').style.fontSize = localStorage.getItem('font-size') + 'px';
+}
+</script>
+<script src="/js/theme/tool-bar.js"></script>
+
+
+<script src="/js/theme/menu.js"></script>
+
+
+<script src="/js/third-party/clipboard.min.js"></script>
+
+
+<script src="/js/theme/copy.js"></script>
+<script>copyCode();
+</script></body></html>

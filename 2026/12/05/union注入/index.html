@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="union注入查询语句：select列名 + from表名 + where限定语句 要先拿到表名和列名 information_schema(包含mysql数据库的简要信息)————其中包括tabales（表名集合表）&#x2F;columns（列名集合表） 查找数据库security中的表名 确定基本查询语句（字符型(闭合符号)&#x2F;数字型）（列表数(grout by&#x2F;order">
+<meta property="og:type" content="article">
+<meta property="og:title" content="union注入">
+<meta property="og:url" content="https://2610-renshen.github.io/2026/12/05/union%E6%B3%A8%E5%85%A5/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="union注入查询语句：select列名 + from表名 + where限定语句 要先拿到表名和列名 information_schema(包含mysql数据库的简要信息)————其中包括tabales（表名集合表）&#x2F;columns（列名集合表） 查找数据库security中的表名 确定基本查询语句（字符型(闭合符号)&#x2F;数字型）（列表数(grout by&#x2F;order">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-05T02:19:47.000Z">
+<meta property="article:modified_time" content="2026-12-05T07:39:14.232Z">
+<meta name="twitter:card" content="summary"><title>union注入 - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
+<link rel="stylesheet" href="/css/style.css" id="dm-light">
+
+
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+<meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>union注入</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-05</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-05</time></div>
+
+</div><div class="post-info-second-line">
+<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约0.3K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h2 id="union注入"><a href="#union注入" class="headerlink" title="union注入"></a>union注入</h2><p>查询语句：select列名 + from表名 + where限定语句</p>
+<p>要先拿到表名和列名</p>
+<p>information_schema(包含mysql数据库的简要信息)————其中包括tabales（表名集合表）&#x2F;columns（列名集合表）</p>
+<h3 id="查找数据库security中的表名"><a href="#查找数据库security中的表名" class="headerlink" title="查找数据库security中的表名"></a>查找数据库security中的表名</h3><ol>
+<li>确定基本查询语句（字符型(闭合符号)&#x2F;数字型）（列表数(grout by&#x2F;order by)）</li>
+<li>完善查询语句（输入不存在的数据）</li>
+</ol>
+<p>需要的表名信息在information_schema——数据表tabales——数据列tabale_name</p>
+<p>table_name from information_schema.tables(在information_schema查询表名)</p>
+<p>table_name from information_schema.tables where table_schema&#x3D;database()(在information_schema查询此数据库的表名)</p>
+<p>table_name只会显示第一个表名</p>
+<h3 id="group-concat"><a href="#group-concat" class="headerlink" title="group_concat()"></a>group_concat()</h3><p>将所有查询信息显示到一行</p>
+<p>group_concat(table_name) from information_schema.tables where table_schema&#x3D;database()</p>
+<p>将所有表名显示出来</p>
+<h3 id="查询列名"><a href="#查询列名" class="headerlink" title="查询列名"></a>查询列名</h3><p>group_concat(column_name) from information_schema.columns</p>
+<p>group_concat(column_name) from information_schema.columns where table_schema&#x3D;database() and table_name &#x3D; ‘users’</p>
+<p>这样就可以拿到列名了</p>
+<h3 id="查询目标内容"><a href="#查询目标内容" class="headerlink" title="查询目标内容"></a>查询目标内容</h3><p>有了列名就可以查询目标内容</p>
+<p>group_concat（列名）from 表格名</p>
+<p>多个列名之间可以加分隔符（列名,’~’,列名）</p>
+</div><div class="post-end"><div class="post-prev"><a href="/2026/12/05/%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" title="上一篇文章"><i class="fa-solid fa-chevron-left fa-lg"></i></a></div><div class="post-next"><a href="/2026/12/03/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#union%E6%B3%A8%E5%85%A5"><span class="toc-content-number">1.</span> <span class="toc-content-text">union注入</span></a><ol class="toc-content-child"><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#%E6%9F%A5%E6%89%BE%E6%95%B0%E6%8D%AE%E5%BA%93security%E4%B8%AD%E7%9A%84%E8%A1%A8%E5%90%8D"><span class="toc-content-number">1.1.</span> <span class="toc-content-text">查找数据库security中的表名</span></a></li><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#group-concat"><span class="toc-content-number">1.2.</span> <span class="toc-content-text">group_concat()</span></a></li><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#%E6%9F%A5%E8%AF%A2%E5%88%97%E5%90%8D"><span class="toc-content-number">1.3.</span> <span class="toc-content-text">查询列名</span></a></li><li class="toc-content-item toc-content-level-3"><a class="toc-content-link" href="#%E6%9F%A5%E8%AF%A2%E7%9B%AE%E6%A0%87%E5%86%85%E5%AE%B9"><span class="toc-content-number">1.4.</span> <span class="toc-content-text">查询目标内容</span></a></li></ol></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
+<script>const GLOBAL_CONFIG = {
+  comment: { theme: ''}
+}
+</script>
+<script src="/js/third-party/darkmode.js"></script>
+<script>var options = {
+  dark: '/css/darkmode.css',
+  startAt: '24:00',
+  endAt: '06:00',
+  checkSystemScheme: 'false',
+  saveOnToggle: 'true'
+};
+var darkMode = new DarkMode(options);
+// change comment theme synchronously 同步修改评论区主题
+if (darkMode.getMode() == "dark" && (false || false)) {
+  if (document.getElementById('comment')) {
+    document.getElementById('comment').getElementsByTagName('script')[0].setAttribute('data-theme', 'noborder_dark');
+  }
+}
+</script><script>if (localStorage.getItem('font-size')) {
+  document.querySelector('.post-content').style.fontSize = localStorage.getItem('font-size') + 'px';
+}
+</script>
+<script src="/js/theme/tool-bar.js"></script>
+
+
+<script src="/js/theme/menu.js"></script>
+
+
+<script src="/js/third-party/clipboard.min.js"></script>
+
+
+<script src="/js/theme/copy.js"></script>
+<script>copyCode();
+</script></body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="魔术方法魔术方法就是以 __（两个下划线）开头、特定时机由 PHP 引擎自动调用的方法    魔术方法 触发时机 简要说明    __construct() new 实例化对象时 构造函数，初始化   __destruct() 对象销毁前（脚本结束 &#x2F; 无引用） 析构，收尾清理   __get($name) 读取不存在 &#x2F; 无权访问的属性 动态读属性   __set($name">
+<meta property="og:type" content="article">
+<meta property="og:title" content="魔术方法">
+<meta property="og:url" content="https://2610-renshen.github.io/2026/12/12/%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="魔术方法魔术方法就是以 __（两个下划线）开头、特定时机由 PHP 引擎自动调用的方法    魔术方法 触发时机 简要说明    __construct() new 实例化对象时 构造函数，初始化   __destruct() 对象销毁前（脚本结束 &#x2F; 无引用） 析构，收尾清理   __get($name) 读取不存在 &#x2F; 无权访问的属性 动态读属性   __set($name">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T08:38:39.000Z">
+<meta property="article:modified_time" content="2026-12-12T13:54:33.855Z">
+<meta name="twitter:card" content="summary"><title>魔术方法 - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
+<link rel="stylesheet" href="/css/style.css" id="dm-light">
+
+
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+<meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>魔术方法</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-12</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-12</time></div>
+
+</div><div class="post-info-second-line">
+<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约1.9K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="魔术方法"><a href="#魔术方法" class="headerlink" title="魔术方法"></a>魔术方法</h1><p>魔术方法就是以 <code>__</code>（两个下划线）开头、特定时机由 PHP 引擎自动调用的方法</p>
+<table>
+<thead>
+<tr>
+<th align="left">魔术方法</th>
+<th align="left">触发时机</th>
+<th align="left">简要说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>__construct()</code></td>
+<td align="left"><code>new</code> 实例化对象时</td>
+<td align="left">构造函数，初始化</td>
+</tr>
+<tr>
+<td align="left"><code>__destruct()</code></td>
+<td align="left">对象销毁前（脚本结束 &#x2F; 无引用）</td>
+<td align="left">析构，收尾清理</td>
+</tr>
+<tr>
+<td align="left"><code>__get($name)</code></td>
+<td align="left">读取不存在 &#x2F; 无权访问的属性</td>
+<td align="left">动态读属性</td>
+</tr>
+<tr>
+<td align="left"><code>__set($name,$val)</code></td>
+<td align="left">给不存在 &#x2F; 无权访问的属性赋值</td>
+<td align="left">动态写属性</td>
+</tr>
+<tr>
+<td align="left"><code>__isset($name)</code></td>
+<td align="left"><code>isset($obj-&gt;xxx)</code> &#x2F; <code>empty($obj-&gt;xxx)</code> 作用在不可访问属性</td>
+<td align="left">自定义判断是否存在</td>
+</tr>
+<tr>
+<td align="left"><code>__unset($name)</code></td>
+<td align="left"><code>unset($obj-&gt;xxx)</code> 销毁不可访问属性</td>
+<td align="left">自定义销毁</td>
+</tr>
+<tr>
+<td align="left"><code>__call($name,$args)</code></td>
+<td align="left">对象调用不存在 &#x2F; 无权访问的实例方法</td>
+<td align="left">动态方法调用</td>
+</tr>
+<tr>
+<td align="left"><code>__callStatic($name,$args)</code></td>
+<td align="left">静态调用不存在 &#x2F; 无权访问的静态方法</td>
+<td align="left">静态版动态调用</td>
+</tr>
+<tr>
+<td align="left"><code>__sleep()</code></td>
+<td align="left"><code>serialize()</code> 序列化对象（旧版）</td>
+<td align="left">返回要序列化的属性数组；优先 <code>__serialize</code></td>
+</tr>
+<tr>
+<td align="left"><code>__wakeup()</code></td>
+<td align="left"><code>unserialize()</code> 反序列化完成后（旧版）</td>
+<td align="left">反序列化唤醒，漏洞高发点</td>
+</tr>
+<tr>
+<td align="left"><code>__serialize()</code></td>
+<td align="left"><code>serialize()</code>（新版推荐）</td>
+<td align="left">返回自定义序列化数组</td>
+</tr>
+<tr>
+<td align="left"><code>__unserialize($data)</code></td>
+<td align="left"><code>unserialize()</code>（新版推荐）</td>
+<td align="left">接收数组恢复对象</td>
+</tr>
+<tr>
+<td align="left"><code>__toString()</code></td>
+<td align="left">对象被当成字符串使用（<code>echo</code>、拼接）</td>
+<td align="left">必须返回字符串</td>
+</tr>
+<tr>
+<td align="left"><code>__invoke(...$args)</code></td>
+<td align="left">把对象像函数一样 <code>$obj(...)</code> 调用</td>
+<td align="left">可调用对象</td>
+</tr>
+<tr>
+<td align="left"><code>__clone()</code></td>
+<td align="left"><code>clone $obj</code> 克隆对象时</td>
+<td align="left">自定义克隆逻辑</td>
+</tr>
+<tr>
+<td align="left"><code>__debugInfo()</code></td>
+<td align="left"><code>var_dump($obj)</code></td>
+<td align="left">控制 var_dump 输出哪些字段</td>
+</tr>
+<tr>
+<td align="left"><code>__set_state($arr)</code></td>
+<td align="left"><code>var_export()</code> 导出后再用</td>
+<td align="left">从导出数组重建对象</td>
+</tr>
+</tbody></table>
+<h2 id="construct"><a href="#construct" class="headerlink" title="__construct()"></a>__construct()</h2><p><code>new</code> 创建对象实例的时候，<strong>自动执行</strong>。</p>
+<p>作用：对象初始化，给属性赋值、连接数据库、初始化资源等</p>
+<p>规则：</p>
+<ol>
+<li>方法名固定 <code>__construct</code>（两个下划线）</li>
+<li>可以传参数</li>
+<li>一个类只能有一个构造（PHP 不支持多构造重载）</li>
+<li>如果不写，PHP 会提供一个默认空构造</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">User</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$name</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$age</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 构造方法</span></span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"><span class="variable">$name</span>, <span class="variable">$age</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;触发 __construct，对象创建了\n&quot;</span>;</span><br><span class="line">        <span class="variable language_">$this</span>-&gt;name = <span class="variable">$name</span>;</span><br><span class="line">        <span class="variable language_">$this</span>-&gt;age = <span class="variable">$age</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// new 的时候传参，自动跑 __construct</span></span><br><span class="line"><span class="variable">$u</span> = <span class="keyword">new</span> <span class="title class_">User</span>(<span class="string">&quot;张三&quot;</span>, <span class="number">18</span>);</span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$u</span>-&gt;name;</span><br></pre></td></tr></table></figure>
+
+<p>子类不会自动调用父类构造，需要手动 <code>parent::__construct()</code></p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">A</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;父类构造\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">B</span> <span class="keyword">extends</span> <span class="title">A</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="built_in">parent</span>::<span class="title function_ invoke__">__construct</span>(); <span class="comment">// 调用父类构造</span></span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;子类构造\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">new</span> <span class="title function_ invoke__">B</span>();</span><br></pre></td></tr></table></figure>
+
+<h2 id="destruct"><a href="#destruct" class="headerlink" title="__destruct()"></a>__destruct()</h2><p>魔术方法，<strong>对象被销毁之前自动调用</strong>。</p>
+<p>销毁时机：对象没有任何引用、脚本执行结束、主动 <code>unset()</code> 释放对象等。</p>
+<p>用途：收尾工作，比如关闭文件、释放连接、清理临时数据。</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;构造：创建对象\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;析构：对象即将销毁\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;脚本往下走...\n&quot;</span>;</span><br><span class="line"><span class="comment">// 脚本结束，自动触发 __destruct</span></span><br></pre></td></tr></table></figure>
+
+<p>主动 unset 提前销毁：</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="keyword">unset</span>(<span class="variable">$obj</span>); <span class="comment">// 这里就触发析构</span></span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;之后的代码\n&quot;</span>;</span><br></pre></td></tr></table></figure>
+
+<ol>
+<li><strong>不能传参数</strong>，写法固定 <code>public function __destruct()</code></li>
+<li>一个类只能有一个析构方法</li>
+<li>子类重写析构后，不会自动调用父类析构，需要写 <code>parent::__destruct()</code></li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">A</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;父类析构\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">B</span> <span class="keyword">extends</span> <span class="title">A</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="built_in">parent</span>::<span class="title function_ invoke__">__destruct</span>();</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;子类析构\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">new</span> <span class="title function_ invoke__">B</span>();</span><br></pre></td></tr></table></figure>
+
+<h2 id="sleep"><a href="#sleep" class="headerlink" title="__sleep()"></a>__sleep()</h2><p>调用 <code>serialize()</code> 序列化对象时触发（前提：类里没有 <code>__serialize()</code>；<code>__serialize</code> 优先级更高）</p>
+<ol>
+<li>触发时机：执行 <code>serialize($obj)</code> 的时候，先跑 <code>__sleep()</code>，再做序列化。</li>
+<li>作用：<ul>
+<li>可以做清理工作（比如关闭数据库连接）</li>
+<li>返回一个数组，数组里面写要被序列化的属性名，不在数组里的属性不会被序列化保存</li>
+</ul>
+</li>
+<li>报错：如果不返回内容 → 序列化 <code>null</code> + <code>E_NOTICE</code> 通知错误。</li>
+<li>限制：不能直接写父类私有属性的名字，会报 notice</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">User</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$name</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$pass</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$link</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__sleep</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;触发 __sleep\n&quot;</span>;</span><br><span class="line">        <span class="comment">// 只序列化 name、pass，link 不序列化</span></span><br><span class="line">        <span class="keyword">return</span> [<span class="string">&#x27;name&#x27;</span>,<span class="string">&#x27;pass&#x27;</span>];</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$u</span> = <span class="keyword">new</span> <span class="title class_">User</span>();</span><br><span class="line"><span class="variable">$u</span>-&gt;name = <span class="string">&#x27;admin&#x27;</span>;</span><br><span class="line"><span class="variable">$u</span>-&gt;pass = <span class="string">&#x27;123456&#x27;</span>;</span><br><span class="line"><span class="variable">$u</span>-&gt;link = <span class="string">&quot;数据库连接&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="variable">$str</span> = <span class="title function_ invoke__">serialize</span>(<span class="variable">$u</span>);</span><br><span class="line"><span class="title function_ invoke__">var_dump</span>(<span class="variable">$str</span>);</span><br></pre></td></tr></table></figure>
+
+<h2 id="wakeup"><a href="#wakeup" class="headerlink" title="__wakeup()"></a>__wakeup()</h2><p>__wakeup()用来重新恢复资源、做对象唤醒初始化</p>
+<p>触发时机：<code>unserialize()</code> 反序列化恢复对象的时候；<strong>如果类同时写了 <code>__unserialize()</code>，只会执行 <code>__unserialize</code>，<code>__wakeup</code> 不会跑</strong></p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Demo</span></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$name</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__wakeup</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;触发 __wakeup\n&quot;</span>;</span><br><span class="line">        <span class="comment">// 例如：重新连接数据库</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$str</span> = <span class="title function_ invoke__">serialize</span>(<span class="keyword">new</span> <span class="title class_">Demo</span>());</span><br><span class="line"><span class="title function_ invoke__">unserialize</span>(<span class="variable">$str</span>);</span><br></pre></td></tr></table></figure>
+
+<h2 id="toString-NaN"><a href="#toString-NaN" class="headerlink" title="__toString()"></a>__toString()</h2><p>当对象被当成字符串来使用的时候，自动触发这个魔术方法，并且它必须 return 一个字符串</p>
+<ol>
+<li>方法必须返回字符串，返回别的类型会报错</li>
+<li>不能在 <code>__toString</code> 里面抛出异常</li>
+<li><code>public</code>，一般不写私有</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="variable">$msg</span> = <span class="string">&quot;hello&quot;</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__toString</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="comment">// 必须返回字符串！</span></span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;这是 __toString 返回的内容：&quot;</span> . <span class="variable language_">$this</span>-&gt;msg;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$o</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$o</span>; <span class="comment">// 自动调用 __toString</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="invoke"><a href="#invoke" class="headerlink" title="__invoke()"></a>__invoke()</h2><p>当对象像函数一样直接括号调用 <code>$obj(参数)</code> 的时候，自动触发 __invoke</p>
+<ol>
+<li>参数随便写，想几个就几个，对应调用时传的参数；</li>
+<li>不是普通方法，不能用 <code>$obj-&gt;__invoke()</code> 去触发；</li>
+<li>没有这个魔术方法时，写 <code>$obj(xxx)</code> 会报错</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Demo</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__invoke</span>(<span class="params"><span class="variable">$a</span>, <span class="variable">$b</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;触发了 __invoke，参数：&quot;</span> . <span class="variable">$a</span> . <span class="string">&quot;、&quot;</span> . <span class="variable">$b</span>;</span><br><span class="line">        <span class="keyword">return</span> <span class="variable">$a</span> + <span class="variable">$b</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Demo</span>();</span><br><span class="line"><span class="variable">$obj</span>(<span class="number">1</span>, <span class="number">2</span>); <span class="comment">// 像函数一样调用对象 → 自动跑 __invoke</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="call-name-args"><a href="#call-name-args" class="headerlink" title="__call($name,$args)"></a>__call($name,$args)</h2><p>调用一个对象不存在或者没有权限访问的实例方法时，自动执行 <code>__call()</code></p>
+<ul>
+<li><code>$name</code>：你调用的那个不存在的方法名（字符串）</li>
+<li><code>$args</code>：调用时传进去的所有参数，打包成数组</li>
+</ul>
+<ol>
+<li>只能捕获<strong>不存在 &#x2F; 无权访问</strong>的方法；如果方法真实存在，直接走原方法，不会进 <code>__call</code></li>
+<li>是实例魔术方法，不是静态的</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="comment">// 不存在的实例方法被调用时触发</span></span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__call</span>(<span class="params"><span class="variable">$name</span>, <span class="variable">$arguments</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;你调用了不存在的方法：&quot;</span> . <span class="variable">$name</span> . <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;参数：&quot;</span>;</span><br><span class="line">        <span class="title function_ invoke__">print_r</span>(<span class="variable">$arguments</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="variable">$obj</span>-&gt;<span class="title function_ invoke__">hello</span>(<span class="number">111</span>, <span class="number">222</span>); <span class="comment">// hello 这个方法不存在 → 触发 __call</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="callStatic-name-args"><a href="#callStatic-name-args" class="headerlink" title="__callStatic($name,$args)"></a>__callStatic($name,$args)</h2><p>用静态方式调用一个不存在（或者无权访问）的静态方法时，自动触发</p>
+<ul>
+<li><code>$name</code>：你写的那个不存在的静态方法名字</li>
+<li><code>$args</code>：调用时传入的参数，组成数组</li>
+<li>方法本身必须是 <code>static</code></li>
+</ul>
+<ol>
+<li>如果这个静态方法真实存在，直接运行原方法，不会触发它；</li>
+<li>权限不够（private 外部静态调用）也会被捕获</li>
+</ol>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">static</span> <span class="function"><span class="keyword">function</span> <span class="title">__callStatic</span>(<span class="params"><span class="variable">$name</span>, <span class="variable">$args</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;静态调用不存在的方法：&quot;</span> . <span class="variable">$name</span> . <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;参数：&quot;</span>;</span><br><span class="line">        <span class="title function_ invoke__">print_r</span>(<span class="variable">$args</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title class_">Test</span>::<span class="title function_ invoke__">demo</span>(<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>); <span class="comment">// 没有 demo 这个静态方法 → 触发 __callStatic</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="get-name"><a href="#get-name" class="headerlink" title="__get($name)"></a>__get($name)</h2><p>读取对象里不存在，或者没有权限访问的属性时，自动执行</p>
+<p><code>$name</code>：你想去读取的那个属性名字（字符串）</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__get</span>(<span class="params"><span class="variable">$name</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;尝试读取属性：&quot;</span> . <span class="variable">$name</span> . <span class="string">&quot;，这个属性不存在/不能访问\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$obj</span>-&gt;aaa; <span class="comment">// 没有 $aaa → 触发 __get</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="set-name-val"><a href="#set-name-val" class="headerlink" title="__set($name,$val)"></a>__set($name,$val)</h2><p><strong>给对象不存在、或者没有权限访问的属性赋值的时候，自动触发</strong></p>
+<ul>
+<li><code>$name</code>：要赋值的属性名</li>
+<li><code>$val</code>：要赋给它的值</li>
+</ul>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Test</span></span></span><br><span class="line"><span class="class"></span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__set</span>(<span class="params"><span class="variable">$name</span>, <span class="variable">$val</span></span>)</span></span><br><span class="line"><span class="function">    </span>&#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&quot;给属性【<span class="subst">&#123;$name&#125;</span>】赋值，值是：<span class="subst">&#123;$val&#125;</span>\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$obj</span> = <span class="keyword">new</span> <span class="title class_">Test</span>();</span><br><span class="line"><span class="variable">$obj</span>-&gt;abc = <span class="number">666</span>; <span class="comment">// $abc 不存在 → 触发 __set</span></span><br></pre></td></tr></table></figure></div><div class="post-end"><div class="post-prev"></div><div class="post-next"><a href="/2026/12/12/%E5%BA%8F%E5%88%97%E5%8C%96%E4%B8%8E%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-1"><a class="toc-content-link" href="#%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95"><span class="toc-content-number">1.</span> <span class="toc-content-text">魔术方法</span></a><ol class="toc-content-child"><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#construct"><span class="toc-content-number">1.1.</span> <span class="toc-content-text">__construct()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#destruct"><span class="toc-content-number">1.2.</span> <span class="toc-content-text">__destruct()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#sleep"><span class="toc-content-number">1.3.</span> <span class="toc-content-text">__sleep()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#wakeup"><span class="toc-content-number">1.4.</span> <span class="toc-content-text">__wakeup()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#toString-NaN"><span class="toc-content-number">1.5.</span> <span class="toc-content-text">__toString()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#invoke"><span class="toc-content-number">1.6.</span> <span class="toc-content-text">__invoke()</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#call-name-args"><span class="toc-content-number">1.7.</span> <span class="toc-content-text">__call($name,$args)</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#callStatic-name-args"><span class="toc-content-number">1.8.</span> <span class="toc-content-text">__callStatic($name,$args)</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#get-name"><span class="toc-content-number">1.9.</span> <span class="toc-content-text">__get($name)</span></a></li><li class="toc-content-item toc-content-level-2"><a class="toc-content-link" href="#set-name-val"><span class="toc-content-number">1.10.</span> <span class="toc-content-text">__set($name,$val)</span></a></li></ol></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
+<script>const GLOBAL_CONFIG = {
+  comment: { theme: ''}
+}
+</script>
+<script src="/js/third-party/darkmode.js"></script>
+<script>var options = {
+  dark: '/css/darkmode.css',
+  startAt: '24:00',
+  endAt: '06:00',
+  checkSystemScheme: 'false',
+  saveOnToggle: 'true'
+};
+var darkMode = new DarkMode(options);
+// change comment theme synchronously 同步修改评论区主题
+if (darkMode.getMode() == "dark" && (false || false)) {
+  if (document.getElementById('comment')) {
+    document.getElementById('comment').getElementsByTagName('script')[0].setAttribute('data-theme', 'noborder_dark');
+  }
+}
+</script><script>if (localStorage.getItem('font-size')) {
+  document.querySelector('.post-content').style.fontSize = localStorage.getItem('font-size') + 'px';
+}
+</script>
+<script src="/js/theme/tool-bar.js"></script>
+
+
+<script src="/js/theme/menu.js"></script>
+
+
+<script src="/js/third-party/clipboard.min.js"></script>
+
+
+<script src="/js/theme/copy.js"></script>
+<script>copyCode();
+</script></body></html>

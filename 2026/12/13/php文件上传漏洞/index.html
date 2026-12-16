@@ -6,7 +6,7 @@
 <meta property="og:description" content="php文件上传漏洞PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上 如果这段 PHP 校验写得不严，攻击者就可以上传 .php 文件。  服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞 文件上传漏洞常见校验类型 + 对应的绕过    校验类型 原理 绕过方法    前端 JS 校验（客户端校验） 在浏览器里判断">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-13T13:18:02.000Z">
-<meta property="article:modified_time" content="2026-12-13T13:46:37.580Z">
+<meta property="article:modified_time" content="2026-12-15T13:04:22.374Z">
 <meta name="twitter:card" content="summary"><title>php文件上传漏洞 - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
 <link rel="stylesheet" href="/css/style.css" id="dm-light">
 
@@ -15,10 +15,10 @@
 
 <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
 <meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
-<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>php文件上传漏洞</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-13</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-13</time></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>php文件上传漏洞</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-13</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-15</time></div>
 
 </div><div class="post-info-second-line">
-<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约0.7K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="php文件上传漏洞"><a href="#php文件上传漏洞" class="headerlink" title="php文件上传漏洞"></a>php文件上传漏洞</h1><p>PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上</p>
+<div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约1.1K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="php文件上传漏洞"><a href="#php文件上传漏洞" class="headerlink" title="php文件上传漏洞"></a>php文件上传漏洞</h1><p>PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上</p>
 <p>如果这段 PHP 校验写得不严，攻击者就可以上传 <code>.php</code> 文件。 </p>
 <p>服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞</p>
 <p>文件上传漏洞常见校验类型 + 对应的绕过</p>
@@ -77,7 +77,58 @@
 <li>IIS6：<code>xxx.asp;.jpg</code> 分号截断；<code>xxx.asp/</code> 目录下的文件会按 asp 解析。</li>
 <li>Nginx 老版本 CGI 漏洞：<code>xxx.jpg/x.php</code>，交给 PHP 去处理前面的图片文件。</li>
 </ol>
-</div><div class="post-end"><div class="post-prev"></div><div class="post-next"><a href="/2026/12/13/pop%E9%93%BE/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-1"><a class="toc-content-link" href="#php%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E"><span class="toc-content-number">1.</span> <span class="toc-content-text">php文件上传漏洞</span></a></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
+<p><strong>::$DATA</strong></p>
+<p>在window的时候如果文件名＋”::$DATA” 会把::$DATA之后的数据当成文件流处理,不会检测后缀名，且保持::$DATA之前的文件名（不要带着 ::$DATA去访问，上传的时候加 ::$DATA用来绕过校验，落地之后文件名是 xxx.php，直接访问不带流标记的地址）</p>
+<p><strong>二次渲染</strong></p>
+<p><strong>二次渲染（重绘）</strong>：服务器拿到你上传的图片后，<strong>用 GD 库把图片重新解压、再重新生成一张新图片保存</strong>，而不是原样保留你上传的文件</p>
+<p>经常使用GIF（）</p>
+<p><strong>条件竞争</strong></p>
+<p>核心缺陷是「<strong>先落盘、后校验、再删除</strong>」，校验顺序倒置留下了一个可利用的时间窗口</p>
+<table>
+<thead>
+<tr>
+<th align="left">对比项</th>
+<th align="left">时间竞争（种子预测）</th>
+<th align="left">重命名竞争</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">核心问题</td>
+<td align="left">新文件名由<strong>时间种子</strong>生成，种子可推算，名字能被猜中</td>
+<td align="left">文件 <strong>落盘</strong> 和 <strong>改名</strong> 是两步，中间有空档；或新名规则可控</td>
+</tr>
+<tr>
+<td align="left">攻击手段</td>
+<td align="left">按时间戳枚举种子，算出随机文件名</td>
+<td align="left">并发抢改名前的原始名，或利用命名规则留下危险后缀</td>
+</tr>
+<tr>
+<td align="left">要不要并发</td>
+<td align="left">❌ 不用，靠算</td>
+<td align="left">竞态形态要并发；可控形态不用</td>
+</tr>
+<tr>
+<td align="left">攻击目标</td>
+<td align="left">生成的<strong>随机文件名</strong></td>
+<td align="left">改名前的<strong>原始名</strong> &#x2F; 新名<strong>拼接规则</strong></td>
+</tr>
+<tr>
+<td align="left">关键函数</td>
+<td align="left"><code>srand(time())</code>、<code>mt_srand(microtime())</code>、<code>rand</code>、<code>mt_rand</code></td>
+<td align="left"><code>move_uploaded_file()</code>、<code>rename()</code>、<code>strrchr()</code> 取后缀</td>
+</tr>
+<tr>
+<td align="left">输入</td>
+<td align="left">时间戳枚举、种子重放</td>
+<td align="left">并发请求 &#x2F; 构造特殊文件名</td>
+</tr>
+<tr>
+<td align="left">本质</td>
+<td align="left">伪随机可预测</td>
+<td align="left">两步操作非原子 + 命名规则缺陷</td>
+</tr>
+</tbody></table>
+</div><div class="post-end"><div class="post-prev"><a href="/2026/12/14/%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" title="上一篇文章"><i class="fa-solid fa-chevron-left fa-lg"></i></a></div><div class="post-next"><a href="/2026/12/13/pop%E9%93%BE/" title="下一篇文章"><i class="fa-solid fa-chevron-right fa-lg"></i></a></div></div></article><div id="post-toc"><aside class="toc-aside"><div class="toc-title"><span><i class="fa-solid fa-paw"></i>目录</span></div><div class="toc-container" id="toc-body"><ol class="toc-content"><li class="toc-content-item toc-content-level-1"><a class="toc-content-link" href="#php%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E"><span class="toc-content-number">1.</span> <span class="toc-content-text">php文件上传漏洞</span></a></li></ol></div></aside><div class="toc-blank" onclick="tocToggle()"></div></div></div></div><div id="tool-bar"><div id="tool-bar-main"><div id="tool-toggle" onclick="toolToggle()" title="设置"><i class="fa-solid fa-gear"></i></div><div id="toc-toggle" onclick="tocToggle()" title="目录"><i class="fa-solid fa-list-ul"></i></div><div id="back-to-top" onclick="scrollToTop()" title="返回顶部"><i class="fa-solid fa-chevron-up"></i></div></div><div id="tool-bar-more" style="display: none;"><div id="darkmode-switch" onclick="darkmodeSwitch()" title="深色模式"><i class="fa-solid fa-circle-half-stroke"></i></div><div id="font-size-increase" onclick="fontSizeIncrease()" title="放大字体"><i class="fa-solid fa-plus"></i></div><div id="font-size-decrease" onclick="fontSizeDecrease()" title="缩小字体"><i class="fa-solid fa-minus"></i></div></div></div><footer><div class="footer-content"><div class="copyright-info"><i class="fa-regular fa-copyright fa-xs"></i><span>2026 </span></div><div class="pageview-site"><span id="busuanzi_container_site_pv">总访问量 : <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner"></i></span></span><span id="busuanzi_container_site_uv">总访客数 : <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner"></i></span></span></div></div></footer>
 <script>const GLOBAL_CONFIG = {
   comment: { theme: ''}
 }

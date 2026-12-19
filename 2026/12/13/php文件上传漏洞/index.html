@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="php文件上传漏洞PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上 如果这段 PHP 校验写得不严，攻击者就可以上传 .php 文件。  服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞 文件上传漏洞常见校验类型 + 对应的绕过    校验类型 原理 绕过方法    前端 JS 校验（客户端校验） 在浏览器里判断">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="keyword"/><meta name="description" content="php文件上传漏洞PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上 如果这段 PHP 校验写得不严，攻击者就可以上传 .php 文件。  服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞 文件上传漏洞常见校验类型 + 对应的绕过    校验类型 原理 绕过方法    前端 JS 校验（客户端） 浏览器里判断后缀，">
 <meta property="og:type" content="article">
 <meta property="og:title" content="php文件上传漏洞">
 <meta property="og:url" content="https://2610-renshen.github.io/2026/12/13/php%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="php文件上传漏洞PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上 如果这段 PHP 校验写得不严，攻击者就可以上传 .php 文件。  服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞 文件上传漏洞常见校验类型 + 对应的绕过    校验类型 原理 绕过方法    前端 JS 校验（客户端校验） 在浏览器里判断">
+<meta property="og:description" content="php文件上传漏洞PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上 如果这段 PHP 校验写得不严，攻击者就可以上传 .php 文件。  服务器访问这个 php 文件时，PHP 解释器会执行里面的代码（比如一句话木马），这就是文件上传漏洞 文件上传漏洞常见校验类型 + 对应的绕过    校验类型 原理 绕过方法    前端 JS 校验（客户端） 浏览器里判断后缀，">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-13T13:18:02.000Z">
-<meta property="article:modified_time" content="2026-12-15T13:04:22.374Z">
+<meta property="article:modified_time" content="2026-12-18T12:33:22.953Z">
 <meta name="twitter:card" content="summary"><title>php文件上传漏洞 - MEOW - 可爱明亮的Hexo主题</title><link rel="shortcut icon" href="/img/site-icon.png">
 <link rel="stylesheet" href="/css/style.css" id="dm-light">
 
@@ -15,7 +15,7 @@
 
 <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
 <meta name="generator" content="Hexo 8.1.2"></head><body><header><div class="top-nav" ondblclick="scrollToTop()"><div class="nav-info"><div class="nav-icon"><img id="nav-icon" src="/img/site-icon.png"/></div><div class="nav-title"><a id="nav-title" href="/" title="主页">Hexo</a></div></div><div class="nav-ribbon"><div class="top-menu-expanded"><a class="top-menu-item" href="/archives"><span>归档</span></a><a class="top-menu-item" href="/categories"><span>分类</span></a><a class="top-menu-item" href="/tags"><span>标签</span></a><a class="top-menu-item" href="/about"><span>关于</span></a></div><div id="top-menu-btn" onclick="openTopMenu()" title="打开菜单"><i class="fa-solid fa-bars fa-lg"></i></div></div></div></header><div id="top-menu-hidden"><div class="menu-hidden-content"><div class="menu-hidden-nav"><a class="menu-hidden-item" href="/archives"><i class="fa-solid fa-box-archive fa-sm"></i><span>归档</span></a><a class="menu-hidden-item" href="/categories"><i class="fa-regular fa-folder-open fa-sm"></i><span>分类</span></a><a class="menu-hidden-item" href="/tags"><i class="fa-solid fa-tags fa-sm"></i><span>标签</span></a><a class="menu-hidden-item" href="/about"><i class="fa-solid fa-paw fa-sm"></i><span>关于</span></a></div></div><div class="menu-hidden-blank" onclick="closeTopMenu()"></div></div>
-<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>php文件上传漏洞</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-13</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-15</time></div>
+<div class="blog-info"><div class="blog-pic"><img id="blog-pic" src="/img/site-icon.png"/></div><div class="blog-title"><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i><span>MEOW</span><i class="fa-solid fa-paw fa-2xs fa-rotate-by"></i></div></div><div class="main"><div class="main-content"><article class="post"><div class="post-title"><h1><i class="fa-solid fa-paw"></i>php文件上传漏洞</h1></div><div class="post-info"><div class="post-info-first-line"><div class="post-date"><i class="icon fa-regular fa-calendar-plus" title="发布日期"></i><time class="publish-time">2026-12-13</time><i class="icon fa-regular fa-calendar-check" title="更新日期"></i><time class="update-time">2026-12-18</time></div>
 
 </div><div class="post-info-second-line">
 <div class="post-word-count"><i class="icon fa-solid fa-pen-to-square"></i><span>全文约1.1K字</span></div><div class="pageview-post"><i class="icon fa-regular fa-eye"></i><span id="busuanzi_container_page_pv">阅读次数: <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner"></i></span></span></div></div></div><div class="post-content"><h1 id="php文件上传漏洞"><a href="#php文件上传漏洞" class="headerlink" title="php文件上传漏洞"></a>php文件上传漏洞</h1><p>PHP 文件上传，就是用 PHP 写的程序，接收浏览器发过来的文件，保存到服务器上</p>
@@ -31,44 +31,54 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><strong>前端 JS 校验（客户端校验）</strong></td>
-<td align="left">在浏览器里判断后缀，后端没有校验；只拦住普通点击提交</td>
-<td align="left">① 浏览器关闭 JS② 先选合法图片通过前端校验，Burp 抓包修改文件名③ 直接构造 POST 请求提交，不走页面表单</td>
+<td align="left"><strong>前端 JS 校验</strong>（客户端）</td>
+<td align="left">浏览器里判断后缀，后端没复查</td>
+<td align="left">① 禁 JS ② 选合法图片过前端，Burp 改文件名 ③ 直接构造 POST 提交</td>
 </tr>
 <tr>
-<td align="left"><strong>MIME（Content‑Type）校验</strong></td>
-<td align="left">读取 <code>$_FILES[&#39;xxx&#39;][&#39;type&#39;]</code> 或者请求里的 Content‑Type；这个值由浏览器提交，用户可控</td>
-<td align="left">Burp 修改 Content‑Type 为 <code>image/jpeg</code> &#x2F; <code>image/png</code> &#x2F; <code>image/gif</code></td>
+<td align="left"><strong>MIME &#x2F; Content-Type</strong></td>
+<td align="left">读 <code>$_FILES[&#39;x&#39;][&#39;type&#39;]</code> 或请求头，值由浏览器提交、用户可控</td>
+<td align="left">Burp 把 Content-Type 改成 <code>image/jpeg</code> &#x2F; <code>image/png</code> &#x2F; <code>image/gif</code></td>
 </tr>
 <tr>
-<td align="left"><strong>后缀黑名单校验</strong></td>
-<td align="left">写一份禁止后缀列表（<code>.php</code>、<code>.asp</code> 等），在列表里就拒绝上传</td>
-<td align="left">① 备选脚本后缀：<code>.phtml</code>、<code>.pht</code>、<code>.php5</code>② 大小写：<code>.PhP</code>③ Windows 特性：<code>xxx.php.</code>、<code>xxx.php </code>、<code>xxx.php::$DATA</code>④ 单次替换过滤：双写 <code>pphphp</code>⑤ 旧环境 <code>%00</code> 截断</td>
+<td align="left"><strong>后缀黑名单</strong></td>
+<td align="left">列禁止后缀，命中就拒</td>
+<td align="left">① 备选脚本后缀 <code>.phtml/.pht/.php5</code> ② 大小写 <code>.PhP</code> ③ Windows 特性 <code>x.php.</code>、<code>x.php</code> + 空格、<code>x.php::$DATA</code> ④ 单次替换过滤用双写 <code>pphphp</code> ⑤ 旧环境 <code>%00</code> 截断 ⑥ 漏列 <code>.htaccess</code></td>
 </tr>
 <tr>
-<td align="left"><strong>后缀白名单校验</strong></td>
-<td align="left">只允许指定后缀（jpg&#x2F;png&#x2F;gif），其余拒绝</td>
-<td align="left">① 配合解析漏洞：Apache 多后缀、IIS 旧版本解析特性② 上传 <code>.htaccess</code>（Apache）改写解析规则③ 条件竞争：先保存、后校验删除④ 上传图片马 + 文件包含漏洞执行 PHP 代码</td>
+<td align="left"><strong>后缀白名单</strong></td>
+<td align="left">只允许 jpg&#x2F;png&#x2F;gif，其余拒绝</td>
+<td align="left">① 多后缀 + 容器解析（<code>shell.php.jpg</code>）(仅限旧版)② 条件竞争：先存后删 ③ 图片马 + 文件包含执行 ④ <code>in_array</code> 未严格比较的弱类型绕过</td>
 </tr>
 <tr>
-<td align="left"><strong>文件头 &#x2F; 文件内容校验（getimagesize &#x2F;finfo）</strong></td>
-<td align="left">读取文件二进制，校验文件是不是图片，不只看文件名</td>
-<td align="left">图片马：文件开头写入合法图片魔术字节（GIF89a &#x2F; FF D8 FF），后面追加 PHP 一句话</td>
+<td align="left"><strong>文件头 &#x2F; 内容校验</strong>（魔术字节、<code>getimagesize</code>、<code>finfo</code>）</td>
+<td align="left">读二进制判断是不是真图片</td>
+<td align="left">图片马：开头放合法魔术字节（<code>GIF89a</code> &#x2F; <code>FF D8 FF</code>），尾部追加一句话</td>
 </tr>
 <tr>
-<td align="left"><strong>条件竞争校验</strong></td>
-<td align="left">逻辑顺序：先把文件保存到网站目录 → 校验 → 不合法就删除</td>
-<td align="left">在保存完成、删除之前的极短时间内并发访问该文件，竞速抢到访问</td>
+<td align="left"><strong>内容校验 + GD 二次渲染</strong></td>
+<td align="left">读取后重绘成新图再保存，尾部代码被抹掉</td>
+<td align="left">普通图片马失效；只能在渲染后仍保留的图片结构位置塞代码</td>
 </tr>
 <tr>
-<td align="left"><strong>文件重命名 + 随机文件名</strong></td>
-<td align="left">上传之后，后端自动改成随机名字 + 允许后缀</td>
-<td align="left">很难直接利用；要看是否存在路径可控、文件包含等其他漏洞</td>
+<td align="left"><strong>条件竞争</strong></td>
+<td align="left">先保存 → 再校验 → 不合法删除，三步非原子</td>
+<td align="left">抢 “保存完成、删除之前” 的间隙，并发访问该文件</td>
 </tr>
 <tr>
-<td align="left"><strong><code>.htaccess</code> 校验（Apache）</strong></td>
-<td align="left">禁止上传 <code>.htaccess</code></td>
-<td align="left">如果允许上传 <code>.htaccess</code>，写入配置把图片后缀解析成 PHP，再上传图片马</td>
+<td align="left"><strong>重命名 + 随机文件名</strong></td>
+<td align="left">上传后改成随机名 + 允许后缀</td>
+<td align="left">① 时间竞争：<code>srand(time())</code> &#x2F; <code>mt_srand(microtime())</code> 种子可推算 ② 重命名竞争：抢 <code>move</code> 与 <code>rename</code> 之间的原始名</td>
+</tr>
+<tr>
+<td align="left"><strong>保存路径 &#x2F; 保存名参数可控</strong></td>
+<td align="left">白名单只查上传名，落盘路径或保存名由 POST 决定</td>
+<td align="left">① <code>save_path</code> 改目录 ② <code>save_name</code> 传<strong>数组</strong>绕过 <code>explode</code>，首段留 <code>.php</code> 拼出 <code>shell.php.jpg</code></td>
+</tr>
+<tr>
+<td align="left"><strong>禁用 .htaccess</strong>（Apache）</td>
+<td align="left">禁止上传 <code>.htaccess</code> 文件</td>
+<td align="left">黑名单没拉黑时能传，写入 <code>AddType</code> &#x2F; <code>SetHandler</code> 让 jpg 按 PHP 解析；前提 Apache + <code>AllowOverride</code> 开启</td>
 </tr>
 </tbody></table>
 <p>配套解析漏洞</p>
